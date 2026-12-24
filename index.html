@@ -4172,6 +4172,379 @@
       border-color: var(--border-light);
     }
 
+
+    /* =========================================================================
+       TUTORIEL D'ACCUEIL INTERACTIF (DIAPORAMA 6 PAGES)
+       ========================================================================= */
+    .onb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .onb-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+
+    .onb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .onb-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .onb-step-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-light);
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .onb-head-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .onb-skip-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: color 0.14s, border-color 0.14s;
+    }
+
+    .onb-skip-btn:hover {
+      color: var(--text-strong);
+      border-color: var(--border-light);
+    }
+
+    .onb-body {
+      padding: 18px 16px 14px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @keyframes onbFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .onb-slide {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      animation: onbFadeIn 0.18s ease-out;
+    }
+
+    .onb-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+
+    .onb-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .onb-demo-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .onb-demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .onb-demo-row.checked {
+      border-color: var(--border-light);
+      background: #131317;
+    }
+
+    :root[data-theme="light"] .onb-demo-row.checked {
+      background: #F4F4F5;
+    }
+
+    .onb-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--emerald);
+      color: #050506;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    :root[data-theme="light"] .onb-chk {
+      color: #ffffff;
+    }
+
+    .onb-chk.empty {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      color: transparent;
+    }
+
+    .onb-set-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.75fr 34px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .onb-cell {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .onb-cell small {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1px;
+    }
+
+    .onb-check-sq {
+      width: 34px;
+      height: 36px;
+      border-radius: 7px;
+      background: var(--emerald);
+      color: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    :root[data-theme="light"] .onb-check-sq {
+      color: #ffffff;
+    }
+
+    .onb-check-sq.off {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-light);
+      color: var(--text-dim);
+    }
+
+    .onb-vol-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 420px) {
+      .onb-vol-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .onb-mini-body {
+      background: #08080A;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    :root[data-theme="light"] .onb-mini-body {
+      background: #FAFAFB;
+    }
+
+    .onb-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 460px) {
+      .onb-compare-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .onb-plan-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .onb-plan-card.highlight {
+      border-color: var(--emerald-border);
+      background: #0F1110;
+    }
+
+    :root[data-theme="light"] .onb-plan-card.highlight {
+      background: #F6FBF8;
+    }
+
+    .onb-plan-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    .onb-plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .onb-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      line-height: 1.45;
+    }
+
+    .onb-foot {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .onb-nav-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
+    }
+
+    .onb-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .onb-nav-btn.primary {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: var(--accent-solid-text);
+    }
+
+    .onb-nav-btn.primary:hover {
+      background: var(--accent-solid-hover);
+    }
+
+    .onb-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .onb-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--border-light);
+      cursor: pointer;
+      transition: width 0.18s ease, background 0.18s ease;
+    }
+
+    .onb-dot.active {
+      width: 20px;
+      background: var(--text-strong);
+    }
+
   </style>
 </head>
 <body>
@@ -4967,6 +5340,15 @@
           </div>
         </div>
 
+        <!-- Guide de démarrage / Tutoriel -->
+        <div class="setting-row" style="flex-direction:row; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:14px; color:var(--text-strong); display:block;">Guide de démarrage</strong>
+            <span style="font-size:12px; color:var(--text-muted);">Présentation des fonctions clés et du rôle Indépendant (6 pages)</span>
+          </div>
+          <button id="settings-open-tutorial-btn" type="button" class="btn-secondary" style="padding:8px 12px; font-size:12.5px;">Ouvrir le tutoriel</button>
+        </div>
+
         <!-- Chrono de repos -->
         <div class="setting-row">
           <strong style="font-size:14px; color:var(--text-strong);">Chrono de repos</strong>
@@ -5720,6 +6102,40 @@
       <div class="modal-actions">
         <button id="share-cancel-btn" type="button" class="btn-secondary">Annuler</button>
         <button id="share-send-btn" type="button" class="btn-primary" style="width:auto; padding:10px 16px; border-radius:var(--radius-md); font-size:13.5px;">Envoyer le training</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== TUTORIEL INTERACTIF (6 PAGES) ==================== -->
+  <div id="onboarding-modal" class="onb-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="onb-title-heading">
+    <div class="onb-modal">
+      <div class="onb-head">
+        <div class="onb-head-left">
+          <span id="onb-step-pill" class="onb-step-pill">1 / 6</span>
+          <span id="onb-head-tag" class="onb-head-tag">Prise en main</span>
+        </div>
+        <button id="onb-skip-btn" type="button" class="onb-skip-btn">Passer</button>
+      </div>
+
+      <div id="onb-body" class="onb-body"></div>
+
+      <div class="onb-foot">
+        <button id="onb-prev-btn" type="button" class="onb-nav-btn" aria-label="Page précédente">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+          <span>Précédent</span>
+        </button>
+
+        <div id="onb-dots" class="onb-dots" role="tablist" aria-label="Pages du tutoriel"></div>
+
+        <button id="onb-next-btn" type="button" class="onb-nav-btn primary" aria-label="Page suivante">
+          <span id="onb-next-label">Suivant</span>
+          <svg id="onb-next-arrow" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
